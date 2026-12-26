@@ -1,0 +1,84 @@
+# Ejemplo mínimo. Necesita un ESP32 original (no S3, C3, C6...).
+esphome:
+  name: barra-lg
+  friendly_name: Barra LG
+
+external_components:
+  - source: github://arcandoro/esphome-lg-soundbar@main
+    components: [lg_soundbar_bt]
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+
+ota:
+  - platform: esphome
+
+# Todo es opcional menos mac_address: quita lo que tu barra no tenga
+lg_soundbar_bt:
+  id: barra_lg
+  mac_address: "AA:BB:CC:DD:EE:FF"  # Cambia esto por la MAC Bluetooth de tu barra
+  connection:
+    name: "Barra LG Conexión"
+  volume:
+    name: "Barra LG Volumen"
+  mute:
+    name: "Barra LG Silencio"
+  input:
+    name: "Barra LG Entrada"
+  sound_mode:
+    name: "Barra LG Modo de sonido"
+  night_mode:
+    name: "Barra LG Modo noche"
+  woofer_level:
+    name: "Barra LG Nivel subwoofer"
+  center_level:
+    name: "Barra LG Nivel central"
+  rear_level:
+    name: "Barra LG Nivel traseros"
+  overhead_level:
+    name: "Barra LG Nivel superiores (Atmos)"
+  bass:
+    name: "Barra LG Graves"
+  middle:
+    name: "Barra LG Medios"
+  treble:
+    name: "Barra LG Agudos"
+  surround:
+    name: "Barra LG Sonido envolvente"
+  neural_x:
+    name: "Barra LG Neural X"
+  dialog:
+    name: "Barra LG Control de diálogo"
+  drc:
+    name: "Barra LG Rango dinámico (DRC)"
+  auto_volume:
+    name: "Barra LG Volumen automático"
+  av_sync:
+    name: "Barra LG Sincronía de audio"
+    entity_category: config
+  auto_power:
+    name: "Barra LG Encendido automático"
+    entity_category: config
+  power_off:
+    name: "Barra LG Apagar"
+  audio_format:
+    name: "Barra LG Formato de audio"
+  status:
+    name: "Barra LG Estado"
+  subwoofer:
+    name: "Barra LG Subwoofer"
+  rear:
+    name: "Barra LG Altavoces traseros"
+  supported:
+    name: "Barra LG Modos compatibles"
