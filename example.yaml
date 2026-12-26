@@ -1,0 +1,84 @@
+# Example. Requires an original ESP32 (not S2, S3, C3, C6...).
+esphome:
+  name: lg-soundbar
+  friendly_name: LG Soundbar
+
+external_components:
+  - source: github://arcandoro/esphome-lg-soundbar@main
+    components: [lg_soundbar_bt]
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+
+ota:
+  - platform: esphome
+
+# Everything except mac_address is optional: remove what your soundbar lacks
+lg_soundbar_bt:
+  id: soundbar
+  mac_address: "AA:BB:CC:DD:EE:FF"  # Replace with your soundbar's Bluetooth MAC
+  connection:
+    name: "Connection"
+  volume:
+    name: "Volume"
+  mute:
+    name: "Mute"
+  input:
+    name: "Input"
+  sound_mode:
+    name: "Sound mode"
+  night_mode:
+    name: "Night mode"
+  woofer_level:
+    name: "Subwoofer level"
+  center_level:
+    name: "Center level"
+  rear_level:
+    name: "Rear level"
+  overhead_level:
+    name: "Overhead level (Atmos)"
+  bass:
+    name: "Bass"
+  middle:
+    name: "Middle"
+  treble:
+    name: "Treble"
+  surround:
+    name: "Surround"
+  neural_x:
+    name: "Neural:X"
+  dialog:
+    name: "Dialog control"
+  drc:
+    name: "Dynamic range (DRC)"
+  auto_volume:
+    name: "Auto volume"
+  av_sync:
+    name: "AV sync"
+    entity_category: config
+  auto_power:
+    name: "Auto power"
+    entity_category: config
+  power_off:
+    name: "Power off"
+  audio_format:
+    name: "Audio format"
+  status:
+    name: "Status"
+  subwoofer:
+    name: "Subwoofer"
+  rear:
+    name: "Rear speakers"
+  supported:
+    name: "Supported modes"

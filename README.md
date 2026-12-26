@@ -1,28 +1,28 @@
-# Barra de sonido LG por Bluetooth para ESPHome
+[Español](README.es.md)
 
-Componente de ESPHome para controlar una barra de sonido LG desde Home Assistant con un ESP32, por Bluetooth clásico. Pensado para barras sin wifi.
+# LG soundbar over Bluetooth for ESPHome
 
-*ESPHome component to control LG soundbars from Home Assistant over classic Bluetooth (SPP), using an original ESP32. Only tested with the LG S77TY.*
+ESPHome component to control an LG soundbar from Home Assistant with an ESP32, over classic Bluetooth (SPP). Made for soundbars without Wi-Fi.
 
-## Compatibilidad
+## Compatibility
 
-- **Barra:** solo está probado con la **LG S77TY**. Otras barras LG que usen el mismo protocolo podrían funcionar, pero no está comprobado.
-- **Placa:** hace falta un **ESP32 original**. Los S2, S3, C3 y C6 no tienen Bluetooth clásico.
-- **Framework:** `esp-idf`. Probado con ESPHome 2026.12.2.
-- No se puede usar a la vez que `esp32_ble` (proxy Bluetooth, rastreadores BLE) en la misma placa.
+- **Soundbar:** only tested with the **LG S77TY**. Other LG soundbars using the same protocol might work, but this has not been verified.
+- **Board:** an **original ESP32** is required. The S2, S3, C3 and C6 do not have classic Bluetooth.
+- **Framework:** `esp-idf`. Tested with ESPHome 2026.12.2.
+- It cannot be used together with `esp32_ble` (Bluetooth proxy, BLE trackers) on the same board.
 
-## Qué controla
+## What it controls
 
-- Volumen, silencio, entrada y modo de sonido
-- Modo noche, envolvente, Neural:X, DRC y volumen automático
-- Niveles de subwoofer, central, traseros y superiores
-- Graves, medios y agudos
-- Control de diálogo, sincronía de audio y encendido automático
-- Apagado, estado de la conexión y formato de audio
+- Volume, mute, input and sound mode
+- Night mode, surround, Neural:X, DRC and auto volume
+- Subwoofer, center, rear and overhead levels
+- Bass, middle and treble
+- Dialog control, AV sync and auto power
+- Power off, connection status and audio format
 
-No incluye ni la actualización de firmware ni el restablecimiento de la barra.
+Firmware updates and factory reset are intentionally not included.
 
-## Instalación
+## Installation
 
 ```yaml
 external_components:
@@ -32,26 +32,27 @@ external_components:
 lg_soundbar_bt:
   mac_address: "AA:BB:CC:DD:EE:FF"
   connection:
-    name: "Conexión"
+    name: "Connection"
   volume:
-    name: "Volumen"
+    name: "Volume"
 ```
 
-En [`ejemplo.yaml`](ejemplo.yaml) están todas las opciones. La MAC Bluetooth de la barra se puede ver, por ejemplo, con una app de escaneo Bluetooth en el móvil.
+See [`example.yaml`](example.yaml) for all the options. You can find the soundbar's Bluetooth MAC address with, for example, a Bluetooth scanner app on your phone.
 
-## A tener en cuenta
+## Good to know
 
-- La barra solo admite **una conexión de control a la vez**. Si el ESP32 está conectado, la app de LG no podrá conectarse, y al revés.
-- En la S77TY, **conectar por Bluetooth enciende la barra**.
-- Al conectar, la barra puede saltar a la entrada Bluetooth. El componente intenta devolverla a la que tenía.
-- La conexión no es automática: se activa con el interruptor `connection`, a mano o con una automatización.
+- The soundbar accepts only **one control connection at a time**. While the ESP32 is connected, the LG app cannot connect, and vice versa.
+- On the S77TY, **connecting over Bluetooth turns the soundbar on**.
+- When connecting, the soundbar may jump to the Bluetooth input. The component tries to switch it back to the previous one.
+- The connection is not automatic: turn on the `connection` switch, by hand or from an automation.
+- Status texts, log messages and one input name (`TV (ARC/Óptica)`) are in Spanish.
 
-## Créditos
+## Credits
 
-El protocolo está documentado por [jeverley/lg-soundbar-bluetooth](https://github.com/jeverley/lg-soundbar-bluetooth) (Apache 2.0). Sin ese trabajo este componente no existiría.
+The protocol was documented by [jeverley/lg-soundbar-bluetooth](https://github.com/jeverley/lg-soundbar-bluetooth) (Apache 2.0). This component would not exist without that work.
 
-Proyecto no oficial, sin relación con LG.
+Unofficial project, not affiliated with LG.
 
-## Licencia
+## License
 
 [Apache 2.0](LICENSE)
